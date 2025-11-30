@@ -1,76 +1,77 @@
-// KampusPost/components/LoginScreen.tsx
+// components/LoginScreen.tsx
 import React, { useState } from 'react';
-import { SafeAreaView, Text, Button, StyleSheet, View } from 'react-native';
-// 6. ADIM: Yeniden kullanılabilir bileşeni içe aktar
-import CustomInput from './CustomInput'; 
+import { View, Text, StyleSheet, Button, Alert } from 'react-native';
+import CustomInput from './CustomInput'; // Önceki ödevden gelen bileşen
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../App';
 
-const LoginScreen = () => {
-  // 5. ADIM: State değişkenlerini tanımla
+// Navigation prop tipi
+type LoginScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Login'>;
+
+type Props = {
+  navigation: LoginScreenNavigationProp;
+};
+
+const LoginScreen = ({ navigation }: Props) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  // 7. ADIM: Buton tıklamasıyla çalışacak fonksiyon
-  const handleLogin = () => {
-    // console.log() ile girilen e-posta ve şifreyi konsola yazdır
-    console.log('--- KONSOL ÇIKTISI (7. Adım) ---');
-    console.log('E-posta:', email); 
-    console.log('Şifre:', password);
-    console.log('---------------------------------');
+  const onSignInPressed = () => {
+    // Şimdilik direkt Home ekranına yönlendiriyoruz
+    console.log("Giriş yapılıyor:", email);
+    navigation.navigate('Home');
+  };
+
+  const onSignUpPressed = () => {
+    // Kayıt ekranına yönlendirme
+    navigation.navigate('Register');
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Giriş Yap</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>KampusPost Giriş</Text>
+      
+      <CustomInput 
+        placeholder="E-posta" 
+        value={email} 
+        setValue={setEmail} 
+      />
+      
+      <CustomInput 
+        placeholder="Şifre" 
+        value={password} 
+        setValue={setPassword} 
+        secureTextEntry={true} 
+      />
 
-      <View style={styles.inputContainer}>
-        
-        {/* 6. ADIM: CustomInput bileşeni ile E-posta kutusu */}
-        <CustomInput
-          placeholder="E-posta"
-          keyboardType="email-address"
-          onChangeText={setEmail}
-          value={email}
-        />
-
-        {/* 6. ADIM: CustomInput bileşeni ile Şifre kutusu */}
-        <CustomInput
-          placeholder="Şifre"
-          secureTextEntry
-          onChangeText={setPassword}
-          value={password}
-        />
-
-        {/* 5. ADIM: Giriş Yap Butonu */}
-        <Button
-          title="Giriş Yap"
-          onPress={handleLogin} // Buton, handleLogin fonksiyonunu çağırır
-          color="#007bff" // Butona renk katmak için (isteğe bağlı)
-        />
+      <View style={styles.buttonContainer}>
+        <Button title="Giriş Yap" onPress={onSignInPressed} />
       </View>
-    </SafeAreaView>
+
+      <View style={styles.buttonContainer}>
+        <Button title="Kayıt Ol" onPress={onSignUpPressed} color="gray" />
+      </View>
+    </View>
   );
 };
 
-// KampusPost/components/LoginScreen.tsx içindeki styles objesi
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center', // Dikeyde ortalama
-    alignItems: 'center',    // Yatayda ortalama
-    backgroundColor: '#f5f5f5',
+    justifyContent: 'center',
     padding: 20,
+    backgroundColor: '#f5f5f5',
   },
   title: {
-    fontSize: 32,
+    fontSize: 24,
     fontWeight: 'bold',
-    marginBottom: 40,
+    marginBottom: 20,
+    textAlign: 'center',
     color: '#333',
   },
-  inputContainer: {
-    width: '100%', 
-    maxWidth: 350, 
-    // BURADAN TÜM position, zIndex veya overlay stillerini SİLİN.
-  },
-  // CustomInput kendi içinde stillendirildiği için burada başka bir şey olmamalı.
+  buttonContainer: {
+    marginTop: 10,
+  }
 });
+
 export default LoginScreen;

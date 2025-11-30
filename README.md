@@ -1,39 +1,61 @@
-# 💻 KampüsPost Mobil Uygulaması - React Native Giriş Ekranı
+# KampusPost - React Native Projesi (Ödev 4)
 
-Bu proje, React Native ile geliştirilen KampüsPost uygulamasının başlangıç aşamasını ve istenen giriş (login) ekranı tasarımını içerir.
+Bu proje, React Native kullanılarak geliştirilen **KampusPost** uygulamasının 2. aşamasıdır. Proje kapsamında React Navigation kurulumu yapılmış, kayıt olma mantığı eklenmiş ve uzak sunucudan (API) veri çekilerek listelenmiştir.
 
-## 🔗 Proje Linki
+## 🚀 Özellikler
 
-https://github.com/Ahmet0606-wq/KampusPost
+* **Navigasyon:** Login, Register ve Home ekranları arasında Stack Navigator ile geçiş.
+* **Giriş ve Kayıt:**
+    * Özelleştirilmiş Input bileşeni (`CustomInput`).
+    * Kayıt ekranında **şifre eşleşme kontrolü**.
+* **API Entegrasyonu:** `fetch` ve `useEffect` kullanılarak JSONPlaceholder API'sinden veri çekme.
+* **Listeleme:** Çekilen verilerin `FlatList` ile performanslı bir şekilde listelenmesi.
 
 ---
 
-## 📂 Klasör Yapısı (Teslimat 1)
+## 📂 Klasör Yapısı
 
-Projede, bileşenlerin düzenli bir şekilde ayrıştırılması amacıyla `components` klasörü kullanılmıştır.
+Projenin güncel dosya yapısı aşağıdaki gibidir:
 
-![alt text](<Ekran görüntüsü 2025-11-07 192449.png>)
+KampusPost/
+│
+├── App.tsx              # Navigasyon yapısı (Stack Navigator)
+│
+└── components/
+    ├── LoginScreen.tsx    # Giriş Ekranı
+    ├── RegisterScreen.tsx # Kayıt Ekranı (Şifre Kontrolü)
+    ├── HomeScreen.tsx     # Ana Ekran (API & FlatList)
+    └── CustomInput.tsx    # Ortak Input Bileşeni
+
+*(Klasör yapısının ekran görüntüsü burada)*
+![Klasör Yapısı](image.png)
+
 ---
 
+## 📱 Uygulama Ekran Görüntüleri
 
-### 3. Adım: Başlangıç Ekranı
+### 1. Giriş Ekranı (LoginScreen)
+Kullanıcının karşılandığı ilk ekran. "Kayıt Ol" butonu ile kayıt sayfasına yönlendirme yapılır.
 
-Uygulamanın `App.tsx` dosyasında, "KampüsPost'a Hoş Geldiniz!" metninin dikey ve yatay olarak ortalanmış halidir.
+![Login Ekranı](image-1.png) ![Kayıt Olma Ekranı](image-4.png) ![Giriş Yapma Ekranı](image-7.png)
+ 
+### 2. Kayıt Ekranı ve Şifre Kontrolü (RegisterScreen)
+Kullanıcı şifreleri farklı girdiğinde **Alert** uyarısı gösterilir.
 
-![alt text](<Ekran görüntüsü 2025-11-07 184818.png>)
-*(Daha önce yüklediğiniz "Ekran görüntüsü 2025-11-07 184350.png" görüntüsünün güncel versiyonu olmalı.)*
+![Kayıt Hata Alert](image-2.png) ![Kayıt Başarıyla Tamamlandı.](image-3.png)
 
-### 5. ve 6. Adım: Giriş Formu Tasarımı
+### 3. Ana Ekran ve Veri Akışı (HomeScreen)
+API'den çekilen post verileri (`title` ve `body`) liste halinde gösterilir.
 
-`LoginScreen.tsx` bileşeninin, E-posta ve Şifre için `CustomInput` bileşenlerini ve "Giriş Yap" butonunu içerdiği, tasarlanmış halidir.
-![alt text](<Ekran görüntüsü 2025-11-07 185550.png>)
+![Home Listesi](image-5.png)
 
-### 7. Adım: Konsol Çıktısı Kontrolü
+---
 
-"Giriş Yap" butonuna tıklandığında, form alanlarına girilen E-posta ve Şifre değerlerinin Metro Bundler terminalinde (konsolda) başarıyla listelendiğini gösteren kanıttır.
-**console.log çıktılarının görünüyor**
-![alt text](<Ekran görüntüsü 2025-11-07 192148.png>)
+## 💻 Konsol Çıktıları (Logs)
 
+Uygulamanın arka planda çalıştığını gösteren loglar (Giriş bilgisi, API'den gelen veri sayısı vb.):
 
+![Konsol Logları](image-6.png)
 
+---
 

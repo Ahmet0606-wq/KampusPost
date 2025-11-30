@@ -1,32 +1,41 @@
-// KampusPost/components/CustomInput.tsx
+// components/CustomInput.tsx
 import React from 'react';
-import { TextInput, StyleSheet, TextInputProps } from 'react-native';
+import { View, TextInput, StyleSheet } from 'react-native';
 
-// Bileşenin alacağı props tiplerini tanımlama
-interface CustomInputProps extends TextInputProps {
-  // TextInput'un tüm props'larını miras alıyoruz (placeholder, onChangeText vb.)
-  // Gerekirse özel bir prop eklenebilir, şimdilik gerek yok.
+interface CustomInputProps {
+  value: string;
+  setValue: (text: string) => void;
+  placeholder: string;
+  secureTextEntry?: boolean;
 }
 
-const CustomInput: React.FC<CustomInputProps> = (props) => {
+const CustomInput = ({ value, setValue, placeholder, secureTextEntry }: CustomInputProps) => {
   return (
-    <TextInput
-      style={styles.input}
-      {...props} // Gelen tüm props'ları (placeholder, value, onChangeText vb.) TextInput'a aktar
-    />
+    <View style={styles.container}>
+      <TextInput 
+        value={value}
+        onChangeText={setValue} // <-- BU SATIR ÇOK ÖNEMLİ! Yazılanı state'e aktarır.
+        placeholder={placeholder}
+        style={styles.input}
+        secureTextEntry={secureTextEntry}
+      />
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  input: {
-    height: 50,
-    borderColor: '#ccc',
-    borderWidth: 1,
-    marginBottom: 15,
-    paddingHorizontal: 10,
-    borderRadius: 5,
-    backgroundColor: '#fff',
+  container: {
+    backgroundColor: 'white',
     width: '100%',
+    borderColor: '#e8e8e8',
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 10,
+    marginVertical: 5,
+  },
+  input: {
+    height: 50, // Yükseklik verelim ki tıklanabilir alan artsın
+    paddingVertical: 10,
   },
 });
 
